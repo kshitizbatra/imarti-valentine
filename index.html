@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Imarti 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: 3rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.name {
+  font-size: 3.5rem;
+  color: #ffe066;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ffeb3b; }
+}
+
+button {
+  font-size: 1.3rem;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 20px;
+}
+
+#no {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+}
+
+#puppy {
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+}
+
+#final {
+  display: none;
+  font-size: 2.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song">
+  <source src="iwannabeyours.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+  <h1>Imarti 💕</h1>
+  <div class="name">Will you be my Valentine?</div>
+  <br><br>
+  <button id="yes">YES ❤️</button>
+  <button id="no">NO 😒</button>
+</div>
+
+<img id="puppy" src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif" alt="sad puppy">
+
+<div class="container" id="final">
+  💍💖 <br>
+  Too late now… <br>
+  You’re stuck with me forever 😌 <br><br>
+  Happy Valentine’s Day, Imarti ❤️
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const puppy = document.getElementById("puppy");
+const song = document.getElementById("song");
+
+noBtn.addEventListener("mouseover", () => {
+  puppy.style.display = "block";
+
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  song.play();
+});
+
+yesBtn.addEventListener("click", () => {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("final").style.display = "block";
+  puppy.style.display = "none";
+  song.play();
+});
+</script>
+
+</body>
+</html>
